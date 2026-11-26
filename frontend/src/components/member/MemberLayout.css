@@ -1,0 +1,135 @@
+.member-layout-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  margin: 0 auto;
+  background-color: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header Styles */
+.member-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #E2E8F0;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.member-header .header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-header .user-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #2563EB;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  color: #fff;
+}
+
+.member-header .user-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.member-header .user-greeting {
+  color: #0F172A;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.member-header .user-group {
+  color: #64748B;
+  font-size: 12px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.member-header .header-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0F172A;
+}
+
+.member-header .bell-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+
+
+/* Main Content Area */
+.member-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #F8FAFC;
+  padding-bottom: 20px;
+}
+
+/* Bottom Navigation Styles */
+.member-bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #ffffff;
+  border-top: 1px solid #E2E8F0;
+  padding: 8px 0;
+  flex-shrink: 0;
+  height: 80px;
+  z-index: 10;
+}
+
+.member-bottom-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #64748B;
+  min-width: 60px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.member-bottom-nav .nav-item.active {
+  color: #2563EB;
+}
+
+.member-bottom-nav .nav-item.active svg {
+  stroke: #2563EB;
+}
+
+.member-bottom-nav .nav-label {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.placeholder-page {
+  padding: 20px;
+}
