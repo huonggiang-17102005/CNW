@@ -1,7 +1,38 @@
 import dotenv from 'dotenv';
 dotenv.config({ override: true });
 
-let cachedModelName = 'gemini-1.5-flash';
+let cachedModelName = 'gemini-2.5-flash';
+
+const pickValidTextModel = (models: any[] = []) => {
+  const preferred = [
+    'models/gemini-2.5-flash',
+    'models/gemini-2.5-flash-lite',
+    'models/gemini-2.0-flash',
+    'models/gemini-flash-latest',
+  ];
+  for (const name of preferred) {
+    const exact = models.find((m: any) => m.name === name && m.supportedGenerationMethods?.includes('generateContent'));
+    if (exact) return exact;
+  }
+  const isSpecialModalModel = (name: string) =>
+    /tts|audio|image|imagen|veo|live|embedding|aqa|robotics|computer-use/i.test(name);
+
+  return (
+    models.find(
+      (m: any) =>
+        m.supportedGenerationMethods?.includes('generateContent') &&
+        m.name?.includes('gemini') &&
+        m.name?.includes('flash') &&
+        !isSpecialModalModel(m.name)
+    ) ||
+    models.find(
+      (m: any) =>
+        m.supportedGenerationMethods?.includes('generateContent') &&
+        m.name?.includes('gemini') &&
+        !isSpecialModalModel(m.name)
+    )
+  );
+};
 
 // API Key Rotation Config
 let activeKeyIndex = 0;
@@ -114,8 +145,7 @@ Nhu cầu của người dùng: ${userPrompt || 'Gợi ý món ăn ngon để ti
         try {
           const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
           const listData = await listRes.json();
-          const validModel = listData.models?.find((m: any) => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini") && m.name.includes("flash")) 
-                            || listData.models?.find((m: any) => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini"));
+          const validModel = pickValidTextModel(listData.models);
           
           if (validModel) {
             console.log("Fallback to model:", validModel.name);
@@ -241,8 +271,7 @@ Các bước hướng dẫn: ${JSON.stringify(instructions)}`;
         try {
           const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
           const listData = await listRes.json();
-          const validModel = listData.models?.find((m: any) => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini") && m.name.includes("flash")) 
-                            || listData.models?.find((m: any) => m.supportedGenerationMethods?.includes("generateContent") && m.name.includes("gemini"));
+          const validModel = pickValidTextModel(listData.models);
           
           if (validModel) {
             cachedModelName = validModel.name.replace('models/', '');
